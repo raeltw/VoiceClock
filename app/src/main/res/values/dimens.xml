@@ -32,7 +32,9 @@
     <!-- 內文的 (項目間的間距) -->
     <dimen name="pg1_sub_space">4dp</dimen>
     <!-- 內文的 (選項的內縮) -->
-    <dimen name="pg1_option_indent">12dp</dimen>
+    <dimen name="pg1_option_indent">4dp</dimen>
+    <!-- 內文的 (選項前加空白) -->
+    <dimen name="pg1_option_space">8dp</dimen>
 
     <!-- 分隔線粗細 -->
     <dimen name="pg1_line_height">1px</dimen>

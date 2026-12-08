@@ -31,12 +31,12 @@
         <!-- 第一個 div：語系 -->
         <LinearLayout
             android:id="@+id/divLanguage"
-            android:tag="div"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/pg1_div_margin"
             android:orientation="vertical"
-            android:padding="@dimen/pg1_div_padding">
+            android:padding="@dimen/pg1_div_padding"
+            android:tag="div">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -56,12 +56,14 @@
                     android:id="@+id/rbLangEn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
                     android:text="English" />
 
                 <RadioButton
                     android:id="@+id/rbLangZh"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
                     android:text="正體中文" />
             </RadioGroup>
 
@@ -80,12 +82,12 @@
         <!-- 第二個 div：色系 -->
         <LinearLayout
             android:id="@+id/divTheme"
-            android:tag="div"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/pg1_div_margin"
             android:orientation="vertical"
-            android:padding="@dimen/pg1_div_padding">
+            android:padding="@dimen/pg1_div_padding"
+            android:tag="div">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -106,19 +108,22 @@
                     android:id="@+id/rbThemeS"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
                     android:text="@string/setting_Theme_s" />
-
-                <RadioButton
-                    android:id="@+id/rbThemeB"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/setting_Theme_b" />
 
                 <RadioButton
                     android:id="@+id/rbThemeW"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
                     android:text="@string/setting_Theme_w" />
+
+                <RadioButton
+                    android:id="@+id/rbThemeB"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_Theme_b" />
             </RadioGroup>
 
             <!-- 項目間的間距 放這裡才對! 換另一個項目才要間距 -->

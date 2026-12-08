@@ -18,6 +18,11 @@ public class SettingsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // 261208 確認user選的配色
+        int savedTheme = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE)
+                .getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        AppCompatDelegate.setDefaultNightMode(savedTheme);
+
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_settings);
@@ -53,7 +58,6 @@ public class SettingsActivity extends AppCompatActivity {
         // 261208 切換色系
         RadioGroup rgTheme = findViewById(R.id.rgTheme);
         SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
-        int savedTheme = prefs.getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
 
         if (savedTheme == AppCompatDelegate.MODE_NIGHT_YES) {
             rgTheme.check(R.id.rbThemeB);

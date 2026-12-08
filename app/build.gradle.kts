@@ -1,10 +1,15 @@
-
 plugins {
     alias(libs.plugins.android.application)
 }
 
+// 261208 製作apk時 加上APP的名稱
+base {
+    archivesName.set("VoiceClock")
+}
+
 android {
     namespace = "app.rael.voiceclock"
+
     compileSdk {
         version = release(37)
     }
