@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">VoiceClock</string>
+    <string name="status_ready">VoiceClock Ready</string>
+    <string name="btn_speak">Test Voice</string>
+
 </resources>
+

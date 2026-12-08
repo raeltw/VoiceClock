@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">語音時鐘</string>
+    <string name="status_ready">VoiceClock 準備就緒</string>
+    <string name="btn_speak">測試語音報時</string>
+</resources>

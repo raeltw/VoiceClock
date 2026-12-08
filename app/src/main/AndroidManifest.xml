@@ -23,4 +23,11 @@
         </activity>
     </application>
 
+    // 261208 加入語音服務
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
 </manifest>
