@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="?android:attr/listPreferredItemPaddingStart">
+
+        <!-- 261208 -->
+        <!-- 標題：頂天靠左、自動吃雙語 @string/app_name、顏色跟隨系統 -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_settings"
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+        <!-- 分隔線：1px 最細、寬度填滿安全邊界、吃系統文字色、70% 可見度 -->
+        <View
+            android:id="@+id/lineTitle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_line_height"
+            android:alpha="@dimen/pg1_line_alpha"
+            android:background="?android:attr/textColorPrimary" />
+
+        <!-- 1. 空白物件 -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_div_space" />
+
+        <!-- 第一個 div：語系 -->
+        <LinearLayout
+            android:id="@+id/divLanguage"
+            android:tag="div"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/pg1_div_margin"
+            android:orientation="vertical"
+            android:padding="@dimen/pg1_div_padding">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/setting_language"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <!-- 項目間的間距 -->
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pg1_sub_space" />
+
+            <!-- 選項（有縮排） -->
+            <RadioGroup
+                android:id="@+id/rgLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbLangEn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="English" />
+
+                <RadioButton
+                    android:id="@+id/rbLangZh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_indent"
+                    android:text="正體中文" />
+            </RadioGroup>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

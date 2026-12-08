@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 首頁 -->
+    <!-- 按鍵間距 -->
+    <dimen name="home_btn_space">8dp</dimen>
+    <!-- 按鍵內縮 -->
+    <!-- dimen name="home_btn_lmargin">8dp</dimen -->
+    <!-- 按鍵寬度 有效畫面的80% -->
+    <integer name="home_btn_width">80</integer>
+    <!-- 背景色 -->
+    <item name="home_btn_alpha" format="float" type="dimen">0.6</item>
+    <!-- 圓角 -->
+    <dimen name="home_btn_round">8dp</dimen>
+
+    <!-- 分隔線粗細 -->
+    <dimen name="home_line_height">1px</dimen>
+    <!-- 分隔線可見度 (小數點要用這種 item 格式) -->
+    <item name="home_line_alpha" format="float" type="dimen">0.7</item>
+
+    <!-- 第一分頁 -->
+    <!-- div 外間距 -->
+    <dimen name="pg1_div_margin">16dp</dimen>
+    <!-- div 內間距 -->
+    <dimen name="pg1_div_padding">16dp</dimen>
+    <!-- div背景色 (用透明調整) -->
+    <item name="pg1_div_alpha" format="float" type="dimen">0.1</item>
+    <!-- div圓角 -->
+    <dimen name="pg1_div_round">8dp</dimen>
+    <!-- 間距 (div之間的間距) -->
+    <dimen name="pg1_div_space">8dp</dimen>
+    <!-- 內文的 (項目間的間距) -->
+    <dimen name="pg1_sub_space">4dp</dimen>
+    <!-- 內文的 (選項的內縮) -->
+    <dimen name="pg1_option_indent">12dp</dimen>
+
+    <!-- 分隔線粗細 -->
+    <dimen name="pg1_line_height">1px</dimen>
+    <!-- 分隔線可見度 (小數點要用這種 item 格式) -->
+    <item name="pg1_line_alpha" format="float" type="dimen">0.7</item>
+
+</resources>

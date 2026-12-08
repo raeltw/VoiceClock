@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="?android:attr/listPreferredItemPaddingStart">
+
+        <!-- 261208 -->
+        <!-- 標題：頂天靠左、自動吃雙語 @string/app_name、顏色跟隨系統 -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+        <!-- 分隔線：1px 最細、寬度填滿安全邊界、吃系統文字色、70% 可見度 -->
+        <View
+            android:id="@+id/lineTitle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_line_height"
+            android:alpha="@dimen/home_line_alpha"
+            android:background="?android:attr/textColorPrimary" />
+
+        <!-- 1. 空白物件 -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_btn_space" />
+
+        <!-- 2. 按鈕物件 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:weightSum="100">
+            <!--
+            wrap_content 剛好包住內容 等於自適高度
+            gravity 按鍵居中對齊 口訣 gravity是"老爸決定裡面的小孩怎麼對齊"
+            weightSum 把這整條橫列的寬度總共切成100等份
+            給下面的layout_weight="80" 分100份裡的80份 等於取80%寬度 *剩下20%留白在右邊*
+            -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSettings"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/home_btn_width"
+                android:text="@string/btn_settings"
+                app:cornerRadius="@dimen/home_btn_round"
+                app:strokeWidth="0dp" />
+            <!--
+            layout_width="0dp" 不能省略 為了讓layout_weight精準照80%算寬度
+            strokeWidth 預設本來沒邊框 0dp是明確保險 不管系統或主題怎麼改 邊框寬度一律是0
+            -->
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
