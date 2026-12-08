@@ -1,6 +1,3 @@
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 plugins {
     alias(libs.plugins.android.application)
@@ -28,8 +25,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val buildTime = SimpleDateFormat("HHmmss", Locale.getDefault()).format(Date())
-        buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
+        // 261208 APP名稱加上debug
+        manifestPlaceholders["appName"] = "@string/app_name"
     }
 
     buildTypes {
@@ -41,6 +38,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
+            manifestPlaceholders["appName"] = "@string/app_name_debug"
         }
 
     }

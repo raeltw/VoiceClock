@@ -28,11 +28,6 @@
             android:alpha="@dimen/pg1_line_alpha"
             android:background="?android:attr/textColorPrimary" />
 
-        <!-- 1. 空白物件 -->
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/pg1_div_space" />
-
         <!-- 第一個 div：語系 -->
         <LinearLayout
             android:id="@+id/divLanguage"
@@ -48,11 +43,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/setting_language"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
-
-            <!-- 項目間的間距 -->
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/pg1_sub_space" />
 
             <!-- 選項（有縮排） -->
             <RadioGroup
@@ -72,9 +62,70 @@
                     android:id="@+id/rbLangZh"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/pg1_option_indent"
                     android:text="正體中文" />
             </RadioGroup>
+
+            <!-- 項目間的間距 放這裡才對! 換另一個項目才要間距 -->
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pg1_sub_space" />
+
+        </LinearLayout>
+
+        <!-- 空白物件 (實際看手機 放後面 不要放開頭) -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_div_space" />
+
+        <!-- 第二個 div：色系 -->
+        <LinearLayout
+            android:id="@+id/divTheme"
+            android:tag="div"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/pg1_div_margin"
+            android:orientation="vertical"
+            android:padding="@dimen/pg1_div_padding">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/setting_Theme"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+
+            <!-- 選項（有縮排） -->
+            <RadioGroup
+                android:id="@+id/rgTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbThemeS"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_Theme_s" />
+
+                <RadioButton
+                    android:id="@+id/rbThemeB"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_Theme_b" />
+
+                <RadioButton
+                    android:id="@+id/rbThemeW"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_Theme_w" />
+            </RadioGroup>
+
+            <!-- 項目間的間距 放這裡才對! 換另一個項目才要間距 -->
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pg1_sub_space" />
+
         </LinearLayout>
 
     </LinearLayout>

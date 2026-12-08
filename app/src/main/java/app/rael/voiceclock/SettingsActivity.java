@@ -1,5 +1,6 @@
 package app.rael.voiceclock;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.RadioGroup;
 
@@ -48,5 +49,31 @@ public class SettingsActivity extends AppCompatActivity {
             String langTag = (checkedId == R.id.rbLangZh) ? "zh-TW" : "en";
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag));
         });
+
+        // 261208 切換色系
+        RadioGroup rgTheme = findViewById(R.id.rgTheme);
+        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        int savedTheme = prefs.getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+
+        if (savedTheme == AppCompatDelegate.MODE_NIGHT_YES) {
+            rgTheme.check(R.id.rbThemeB);
+        } else if (savedTheme == AppCompatDelegate.MODE_NIGHT_NO) {
+            rgTheme.check(R.id.rbThemeW);
+        } else {
+            rgTheme.check(R.id.rbThemeS);
+        }
+
+        rgTheme.setOnCheckedChangeListener((group, checkedId) -> {
+            int mode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+            if (checkedId == R.id.rbThemeB) {
+                mode = AppCompatDelegate.MODE_NIGHT_YES;
+            } else if (checkedId == R.id.rbThemeW) {
+                mode = AppCompatDelegate.MODE_NIGHT_NO;
+            }
+            prefs.edit().putInt("theme_mode", mode).apply();
+            AppCompatDelegate.setDefaultNightMode(mode);
+        });
+
+
     }
 }

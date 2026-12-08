@@ -2,9 +2,15 @@
 <resources>
 
     <string name="app_name">語音時鐘</string>
+    <string name="app_name_debug">語音時鐘 Debug</string>
     <string name="btn_settings">設定</string>
 
     <string name="setting_language">語系:</string>
+
+    <string name="setting_Theme">配色:</string>
+    <string name="setting_Theme_s">系統</string>
+    <string name="setting_Theme_b">黑底白字</string>
+    <string name="setting_Theme_w">白底黑字</string>
 
     <string name="status_ready">VoiceClock 準備就緒</string>
     <string name="btn_speak">測試語音報時</string>
