@@ -15,4 +15,17 @@
     <string name="status_ready">VoiceClock 準備就緒</string>
     <string name="btn_speak">測試語音報時</string>
 
+    <!-- 261213 設定 音效 -->
+    <string name="setting_audio">音效:</string>
+    <string name="setting_audio_dir">目錄:</string>
+    <string name="setting_audio_dir_hint">點擊選擇資料夾</string>
+    <string name="setting_audio_channel">輸出頻道:</string>
+    <string name="setting_chan_alarm">鬧鐘</string>
+    <string name="setting_chan_notify">通知</string>
+    <string name="setting_vol_scale">倍率:</string>
+    <string name="setting_vol_min">最小:</string>
+    <string name="setting_vol_max">最大:</string>
+
+    <string name="setting_tts">語音:</string>
+
 </resources>

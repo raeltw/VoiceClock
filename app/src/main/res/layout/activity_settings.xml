@@ -28,7 +28,273 @@
             android:alpha="@dimen/pg1_line_alpha"
             android:background="?android:attr/textColorPrimary" />
 
-        <!-- 第一個 div：語系 -->
+
+        <!-- 261213 音效 -->
+        <!-- 第三個 div：音效 -->
+        <LinearLayout
+            android:id="@+id/divAudio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/pg1_div_margin"
+            android:orientation="vertical"
+            android:padding="@dimen/pg1_div_padding"
+            android:tag="div">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/setting_audio"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <!-- 目錄（有縮排） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_audio_dir"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <TextView
+                    android:id="@+id/tvAudioDir"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:ellipsize="middle"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:hint="@string/setting_audio_dir_hint"
+                    android:maxLines="1"
+                    android:minHeight="36dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+            </LinearLayout>
+
+            <!-- 輸出頻道（有縮排） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_audio_channel"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <RadioGroup
+                    android:id="@+id/rgAudioChannel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbChanAlarm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="36dp"
+                        android:text="@string/setting_chan_alarm" />
+
+                    <RadioButton
+                        android:id="@+id/rbChanNotify"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/pg1_option_space"
+                        android:minHeight="36dp"
+                        android:text="@string/setting_chan_notify" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- 調整 / 最小 / 最大（有縮排） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_vol_scale"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <EditText
+                    android:id="@+id/etVolScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:background="@drawable/bg_input"
+                    android:gravity="center_vertical"
+                    android:hint="1.25"
+                    android:inputType="numberDecimal"
+                    android:maxLength="4"
+                    android:minHeight="0dp"
+                    android:singleLine="true"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_vol_min"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <EditText
+                    android:id="@+id/etVolMin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:background="@drawable/bg_input"
+                    android:gravity="center_vertical"
+                    android:hint="30"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:minHeight="0dp"
+                    android:singleLine="true"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_vol_max"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <EditText
+                    android:id="@+id/etVolMax"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:background="@drawable/bg_input"
+                    android:gravity="center_vertical"
+                    android:hint="100"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:minHeight="0dp"
+                    android:singleLine="true"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 項目間的間距 -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_sub_space" />
+
+
+        <!-- 261213 語音 -->
+        <LinearLayout
+            android:id="@+id/divTts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/pg1_div_margin"
+            android:orientation="vertical"
+            android:padding="@dimen/pg1_div_padding"
+            android:tag="div">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/setting_tts"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <!-- 輸出頻道（有縮排） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_audio_channel"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <RadioGroup
+                    android:id="@+id/rgTtsChannel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbTtsChanAlarm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="36dp"
+                        android:text="@string/setting_chan_alarm" />
+
+                    <RadioButton
+                        android:id="@+id/rbTtsChanNotify"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/pg1_option_space"
+                        android:minHeight="36dp"
+                        android:text="@string/setting_chan_notify" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- 倍率（有縮排） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:text="@string/setting_vol_scale"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <EditText
+                    android:id="@+id/etTtsVolScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:background="@drawable/bg_input"
+                    android:gravity="center_vertical"
+                    android:hint="1.25"
+                    android:inputType="numberDecimal"
+                    android:maxLength="4"
+                    android:minHeight="0dp"
+                    android:singleLine="true"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 項目間的間距 -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_sub_space" />
+
+        <!-- 第N個 div：語系 -->
         <LinearLayout
             android:id="@+id/divLanguage"
             android:layout_width="match_parent"
@@ -67,19 +333,14 @@
                     android:text="正體中文" />
             </RadioGroup>
 
-            <!-- 項目間的間距 放這裡才對! 換另一個項目才要間距 -->
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/pg1_sub_space" />
-
         </LinearLayout>
 
-        <!-- 空白物件 (實際看手機 放後面 不要放開頭) -->
+        <!-- 項目間的間距 -->
         <Space
             android:layout_width="match_parent"
-            android:layout_height="@dimen/pg1_div_space" />
+            android:layout_height="@dimen/pg1_sub_space" />
 
-        <!-- 第二個 div：色系 -->
+        <!-- 第N個 div：色系 -->
         <LinearLayout
             android:id="@+id/divTheme"
             android:layout_width="match_parent"
@@ -126,12 +387,12 @@
                     android:text="@string/setting_Theme_b" />
             </RadioGroup>
 
-            <!-- 項目間的間距 放這裡才對! 換另一個項目才要間距 -->
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/pg1_sub_space" />
-
         </LinearLayout>
+
+        <!-- 項目間的間距 -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_sub_space" />
 
     </LinearLayout>
 </ScrollView>

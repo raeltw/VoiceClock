@@ -14,5 +14,18 @@
     <string name="status_ready">VoiceClock Ready</string>
     <string name="btn_speak">Test Voice</string>
 
+    <!-- 261213 設定 音效 -->
+    <string name="setting_audio">Audio:</string>
+    <string name="setting_audio_dir">Folder:</string>
+    <string name="setting_audio_dir_hint">Tap to select folder</string>
+    <string name="setting_audio_channel">Channel:</string>
+    <string name="setting_chan_alarm">Alarm</string>
+    <string name="setting_chan_notify">Notification</string>
+    <string name="setting_vol_scale">Scale:</string>
+    <string name="setting_vol_min">Min:</string>
+    <string name="setting_vol_max">Max:</string>
+
+    <string name="setting_tts">Voice:</string>
+
 </resources>
 
