@@ -16,7 +16,7 @@
     <!-- 分隔線粗細 -->
     <dimen name="home_line_height">1dp</dimen>
     <!-- 分隔線可見度 (小數點要用這種 item 格式) -->
-    <item name="home_line_alpha" format="float" type="dimen">0.7</item>
+    <item name="home_line_alpha" format="float" type="dimen">0.6</item>
 
     <!-- 第一分頁 -->
     <!-- div 外間距 -->
@@ -39,10 +39,16 @@
     <!-- 分隔線粗細 -->
     <dimen name="pg1_line_height">1dp</dimen>
     <!-- 分隔線可見度 (小數點要用這種 item 格式) -->
-    <item name="pg1_line_alpha" format="float" type="dimen">0.7</item>
+    <item name="pg1_line_alpha" format="float" type="dimen">0.6</item>
 
     <!-- MacroDroid array分隔線的可見度 -->
-    <item name="pg1_array_alpha" format="float" type="dimen">0.5</item>
+    <item name="pg1_array_alpha" format="float" type="dimen">0.4</item>
+    <!-- MacroDroid array分隔線的行距 -->
+    <dimen name="pg1_array_gap">1px</dimen>
+<!--
+        0px最小
+        1px次之 << 決定挑這個
+        1dp最大
 
-
+-->
 </resources>

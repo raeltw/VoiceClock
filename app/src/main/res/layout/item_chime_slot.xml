@@ -130,25 +130,27 @@
 
     </LinearLayout>
 
-    <!-- 每筆底下的分隔細線（左右各留白對齊方塊、最細 1px、50% 透明） -->
+    <!-- 每筆底下的分隔細線 -->
     <View
         android:id="@+id/lineDivider"
         android:layout_width="match_parent"
         android:layout_height="1.5dp"
         android:layout_marginHorizontal="@dimen/pg1_sub_space"
-        android:layout_marginVertical="@dimen/pg1_line_height"
+        android:layout_marginVertical="@dimen/pg1_array_gap"
         android:alpha="@dimen/pg1_array_alpha"
         android:background="@drawable/bg_dashed_line"
         android:layerType="software" />
 <!--
+        android:layout_marginVertical 沒寫等於沒間距(0px)
+        詳見 dimens.xml
+
 虛線組
         android:layout_height="1.5dp"
         android:background="@drawable/bg_dashed_line"
         android:layerType="software"
 
-實線組
-android:layout_height="@dimen/pg1_line_height"
-android:background="?android:attr/textColorPrimary"
-
+實線組 (當備份) (不要實線 太搶戲 顏色太淡又看不見 所以不要挑實線!!)
+        android:layout_height="@dimen/pg1_line_height"
+        android:background="?android:attr/textColorPrimary"
 -->
 </LinearLayout>
