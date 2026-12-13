@@ -25,14 +25,19 @@ import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
+import android.view.View;
 
 public class SettingsActivity extends AppCompatActivity {
 
     private TextView tvAudioDir;
     private EditText etVolScale, etVolMin, etVolMax;
+    private EditText etTtsVolScale, etTtsVolMin, etTtsVolMax;
 
-
-    // 261213 挑選資料夾的回呼（SAF）
+    // 261213 叫系統跳出選資料夾視窗，並把選到的結果記下來
+    // pickAudioDirLauncher 是被呼叫
+    // OpenDocumentTree 開視窗選資料夾
+    // takePersistableUriPermission 是跟系統申請'永久記住這個資料夾的讀取權限'
+    // getReadableFolderName 把系統給的長網址轉成人看得懂的
     private final ActivityResultLauncher<Uri> pickAudioDirLauncher =
             registerForActivityResult(new ActivityResultContracts.OpenDocumentTree(), uri -> {
                 if (uri == null) return;
@@ -112,8 +117,12 @@ public class SettingsActivity extends AppCompatActivity {
             AppCompatDelegate.setDefaultNightMode(mode);
         });
 
-        // 261213 音效設定
-        setupAudioSettings(prefs);
+        // 261213 音效與語音設定
+        // 這裡的 blockAudio blockTts 是對應到
+        // activity_settings.xml 的 android:id="@+id/blockAudio" android:id="@+id/blockTts"
+        // 把資料填進去 把按鈕事件接起來
+        setupSoundBlock(findViewById(R.id.blockAudio), prefs, false);
+        setupSoundBlock(findViewById(R.id.blockTts), prefs, true);
 
     }
 
@@ -121,152 +130,161 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        validateAndSaveAudio(getSharedPreferences("voiceclock_prefs", MODE_PRIVATE));
+        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        // 這裡是在呼叫他 並傳參數進去
+        validateAndSaveSound(prefs, etVolScale, etVolMin, etVolMax, "vol_");
+        validateAndSaveSound(prefs, etTtsVolScale, etTtsVolMin, etTtsVolMax, "tts_vol_");
     }
 
-    private void validateAndSaveAudio(SharedPreferences prefs) {
-        if (etVolScale == null || etVolMin == null || etVolMax == null) return;
+    // 被呼叫的函式
+    private void validateAndSaveSound(SharedPreferences prefs, EditText etScale,
+                                      EditText etMin, EditText etMax, String volPrefix) {
+        if (etScale == null || etMin == null || etMax == null) return;
 
-        // 1. 倍率：空白或不合法時恢復 1.0，大於 0
+        // 1. 倍率：大於 0，補齊小數兩位
         float scale = 1.0f;
         try {
-            scale = Float.parseFloat(etVolScale.getText().toString().trim());
+            scale = Float.parseFloat(etScale.getText().toString().trim());
             if (scale <= 0f) scale = 1.0f;
         } catch (NumberFormatException ignored) {
         }
 
-        // 2. 最小：允許 0 ~ 100
+        // 2. 最小：20 ~ 100
         int minVol = 30;
         try {
-            minVol = Integer.parseInt(etVolMin.getText().toString().trim());
+            minVol = Integer.parseInt(etMin.getText().toString().trim());
         } catch (NumberFormatException ignored) {
         }
         if (minVol < 20) minVol = 20;
         if (minVol > 100) minVol = 100;
 
         // 3. 最大：不可小於 minVol，上限 200
-        int maxVol = 100;
+        int maxVol = 200;
         try {
-            maxVol = Integer.parseInt(etVolMax.getText().toString().trim());
+            maxVol = Integer.parseInt(etMax.getText().toString().trim());
         } catch (NumberFormatException ignored) {
         }
         if (maxVol < minVol) maxVol = minVol;
         if (maxVol > 200) maxVol = 200;
 
-        // 寫回畫面（避免無窮迴圈，有變動才更新）並存檔
         String sScale = String.format(Locale.US, "%.2f", scale);
         String sMin = String.valueOf(minVol);
         String sMax = String.valueOf(maxVol);
-        if (!etVolScale.getText().toString().equals(sScale)) etVolScale.setText(sScale);
-        if (!etVolMin.getText().toString().equals(sMin)) etVolMin.setText(sMin);
-        if (!etVolMax.getText().toString().equals(sMax)) etVolMax.setText(sMax);
+        if (!etScale.getText().toString().equals(sScale)) etScale.setText(sScale);
+        if (!etMin.getText().toString().equals(sMin)) etMin.setText(sMin);
+        if (!etMax.getText().toString().equals(sMax)) etMax.setText(sMax);
 
         prefs.edit()
-                .putFloat("vol_scale", scale)
-                .putInt("vol_min", minVol)
-                .putInt("vol_max", maxVol)
+                .putFloat(volPrefix + "scale", scale)
+                .putInt(volPrefix + "min", minVol)
+                .putInt(volPrefix + "max", maxVol)
                 .apply();
     }
 
+    // 261213
+    // 重要!! 這函式是把正確的'標籤''欄位'一個一個填入
+    // 裡面如果有10個'元件' 就要寫10次
+    // 所以這裡如果填錯 畫面顯示與資料就會亂掉
+    private void setupSoundBlock(View root, SharedPreferences prefs, boolean isTts) {
+        String channelKey = isTts ? "tts_channel" : "audio_channel";
+        String volPrefix = isTts ? "tts_vol_" : "vol_";
 
-    private void setupAudioSettings(SharedPreferences prefs) {
-        tvAudioDir = findViewById(R.id.tvAudioDir);
-        RadioGroup rgAudioChannel = findViewById(R.id.rgAudioChannel);
-        etVolScale = findViewById(R.id.etVolScale);
-        etVolMin = findViewById(R.id.etVolMin);
-        etVolMax = findViewById(R.id.etVolMax);
+        // 1. 標題
+        TextView tvTitle = root.findViewById(R.id.tvSectionTitle);
+        tvTitle.setText(isTts ? R.string.setting_tts : R.string.setting_audio);
 
-        // 1. 目錄：讀取已存的顯示名稱，點擊開啟資料夾選擇器
-        String savedDirName = prefs.getString("audio_dir_name", "");
-        if (!savedDirName.isEmpty()) {
-            tvAudioDir.setText(savedDirName);
-        }
-        tvAudioDir.setOnClickListener(v -> pickAudioDirLauncher.launch(null));
-
-        // 2. 輸出頻道：預設 alarm，切換時自動儲存
-        String channel = prefs.getString("audio_channel", "alarm");
-        if ("notification".equals(channel)) {
-            rgAudioChannel.check(R.id.rbChanNotify);
+        // 2. 目錄（語音隱藏，音效可點擊挑選）
+        View rowDir = root.findViewById(R.id.rowDir);
+        if (isTts) {
+            rowDir.setVisibility(View.GONE);
         } else {
-            rgAudioChannel.check(R.id.rbChanAlarm);
+            tvAudioDir = root.findViewById(R.id.tvAudioDir);
+            String savedDirName = prefs.getString("audio_dir_name", "");
+            if (!savedDirName.isEmpty()) {
+                tvAudioDir.setText(savedDirName);
+            }
+            tvAudioDir.setOnClickListener(v -> pickAudioDirLauncher.launch(null));
         }
-        rgAudioChannel.setOnCheckedChangeListener((group, checkedId) -> {
-            String value = (checkedId == R.id.rbChanNotify) ? "notification" : "alarm";
-            prefs.edit().putString("audio_channel", value).apply();
-        });
 
-        // 3. 倍率 / 最小 / 最大：先載入預設值（確保備份一定有值），再綁定輸入自動儲存
-        float scale = prefs.getFloat("vol_scale", 1.0f);
-        int minVol = prefs.getInt("vol_min", 30);
-        int maxVol = prefs.getInt("vol_max", 200);
+        // 3. 輸出頻道（共用）
+        RadioGroup rgChannel = root.findViewById(R.id.rgChannel);
+        bindChannelGroup(rgChannel, R.id.rbChanAlarm, R.id.rbChanNotify, prefs, channelKey);
 
-        if (!prefs.contains("audio_channel")) {
+        // 4. 倍率 / 最小 / 最大（共用）
+        EditText etScale = root.findViewById(R.id.etVolScale);
+        EditText etMin = root.findViewById(R.id.etVolMin);
+        EditText etMax = root.findViewById(R.id.etVolMax);
+
+        if (isTts) {
+            etTtsVolScale = etScale;
+            etTtsVolMin = etMin;
+            etTtsVolMax = etMax;
+        } else {
+            etVolScale = etScale;
+            etVolMin = etMin;
+            etVolMax = etMax;
+        }
+
+        float scale = prefs.getFloat(volPrefix + "scale", 1.0f);
+        int minVol = prefs.getInt(volPrefix + "min", 30);
+        int maxVol = prefs.getInt(volPrefix + "max", 200);
+        if (!prefs.contains(volPrefix + "scale")) {
             prefs.edit()
-                    .putString("audio_channel", channel)
-                    .putFloat("vol_scale", scale)
-                    .putInt("vol_min", minVol)
-                    .putInt("vol_max", maxVol)
+                    .putFloat(volPrefix + "scale", scale)
+                    .putInt(volPrefix + "min", minVol)
+                    .putInt(volPrefix + "max", maxVol)
                     .apply();
         }
 
-        // 小數兩位
-        etVolScale.setText(String.format(Locale.US, "%.2f", scale));
-        etVolMin.setText(String.valueOf(minVol));
-        etVolMax.setText(String.valueOf(maxVol));
+        etScale.setText(String.format(Locale.US, "%.2f", scale));
+        etMin.setText(String.valueOf(minVol));
+        etMax.setText(String.valueOf(maxVol));
 
-        bindAutoSaveFloat(etVolScale, prefs, "vol_scale");
-        bindAutoSaveInt(etVolMin, prefs, "vol_min");
-        bindAutoSaveInt(etVolMax, prefs, "vol_max");
+        bindAutoSave(etScale, prefs, volPrefix + "scale", true);
+        bindAutoSave(etMin, prefs, volPrefix + "min", false);
+        bindAutoSave(etMax, prefs, volPrefix + "max", false);
 
-        //261213 檢查合理範圍
-        etVolScale.setOnFocusChangeListener((v, hasFocus) -> {
-            if (!hasFocus) validateAndSaveAudio(prefs);
-        });
-        etVolMin.setOnFocusChangeListener((v, hasFocus) -> {
-            if (!hasFocus) validateAndSaveAudio(prefs);
-        });
-        etVolMax.setOnFocusChangeListener((v, hasFocus) -> {
-            if (!hasFocus) validateAndSaveAudio(prefs);
-        });
-
+        // hasFocus是系統自動傳進來的true/false狀態 代表"游標現在有沒有停在這個輸入框裡"
+        // 點進去準備打字時 → hasFocus是true (獲得焦點)
+        // 點別的地方 游標離開時 → hasFocus是false (失去焦點)
+        // 所以 if (!hasFocus) 的意思就是"只在游標離開輸入框的時候 才執行檢查"
+        // 至於為什麼只有這裡出現 因為它只是這個"焦點監聽器"括號裡臨時定義的參數名字 (只在這兩行的大括號 { ... } 內有效)
+        // 我們把它存成一個共用的focusCheck變數 下面再一次套給三個輸入框用
+        // 所以這名稱可以隨便取
+        View.OnFocusChangeListener focusCheck = (v, hasFocus) -> {
+            if (!hasFocus) validateAndSaveSound(prefs, etScale, etMin, etMax, volPrefix);
+        };
+        etScale.setOnFocusChangeListener(focusCheck);
+        etMin.setOnFocusChangeListener(focusCheck);
+        etMax.setOnFocusChangeListener(focusCheck);
     }
 
-    private void bindAutoSaveFloat(EditText et, SharedPreferences prefs, String key) {
-        et.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                try {
-                    float val = Float.parseFloat(s.toString().trim());
-                    prefs.edit().putFloat(key, val).apply();
-                } catch (NumberFormatException ignored) {
-                }
-            }
+    // 把已存檔的頻道(鬧鐘 or 通知)讀出來打勾 並在切換時自動存檔
+    private void bindChannelGroup(RadioGroup rg, int alarmId, int notifyId,
+                                  SharedPreferences prefs, String key) {
+        String channel = prefs.getString(key, "alarm");
+        if (!prefs.contains(key)) {
+            prefs.edit().putString(key, channel).apply();
+        }
+        rg.check("notification".equals(channel) ? notifyId : alarmId);
+        rg.setOnCheckedChangeListener((group, checkedId) -> {
+            String value = (checkedId == notifyId) ? "notification" : "alarm";
+            prefs.edit().putString(key, value).apply();
         });
     }
 
-    private void bindAutoSaveInt(EditText et, SharedPreferences prefs, String key) {
+    private void bindAutoSave(EditText et, SharedPreferences prefs, String key, boolean isFloat) {
         et.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) {
                 try {
-                    int val = Integer.parseInt(s.toString().trim());
-                    prefs.edit().putInt(key, val).apply();
+                    String text = s.toString().trim();
+                    if (isFloat) {
+                        prefs.edit().putFloat(key, Float.parseFloat(text)).apply();
+                    } else {
+                        prefs.edit().putInt(key, Integer.parseInt(text)).apply();
+                    }
                 } catch (NumberFormatException ignored) {
                 }
             }

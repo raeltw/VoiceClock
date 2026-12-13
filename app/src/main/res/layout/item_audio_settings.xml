@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/pg1_div_margin"
+    android:orientation="vertical"
+    android:padding="@dimen/pg1_div_padding"
+    android:tag="div">
+
+    <TextView
+        android:id="@+id/tvSectionTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/setting_audio"
+        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+    <!-- 目錄（語音時隱藏） -->
+    <LinearLayout
+        android:id="@+id/rowDir"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/pg1_option_indent"
+        android:gravity="center_vertical"
+        android:minHeight="36dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:text="@string/setting_audio_dir"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <TextView
+            android:id="@+id/tvAudioDir"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:ellipsize="middle"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:hint="@string/setting_audio_dir_hint"
+            android:maxLines="1"
+            android:minHeight="36dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+    </LinearLayout>
+
+    <!-- 輸出頻道 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/pg1_option_indent"
+        android:gravity="center_vertical"
+        android:minHeight="36dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:text="@string/setting_audio_channel"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <RadioGroup
+            android:id="@+id/rgChannel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbChanAlarm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="36dp"
+                android:text="@string/setting_chan_alarm" />
+
+            <RadioButton
+                android:id="@+id/rbChanNotify"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/pg1_option_space"
+                android:minHeight="36dp"
+                android:text="@string/setting_chan_notify" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <!-- 倍率 / 最小 / 最大（語音時隱藏最小/最大） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/pg1_option_indent"
+        android:gravity="center_vertical"
+        android:minHeight="36dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:text="@string/setting_vol_scale"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <EditText
+            android:id="@+id/etVolScale"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:background="@drawable/bg_input"
+            android:gravity="center_vertical"
+            android:hint="1.25"
+            android:inputType="numberDecimal"
+            android:maxLength="4"
+            android:minHeight="0dp"
+            android:singleLine="true"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <TextView
+            android:id="@+id/tvVolMin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:text="@string/setting_vol_min"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <EditText
+            android:id="@+id/etVolMin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:background="@drawable/bg_input"
+            android:gravity="center_vertical"
+            android:hint="30"
+            android:inputType="number"
+            android:maxLength="3"
+            android:minHeight="0dp"
+            android:singleLine="true"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <TextView
+            android:id="@+id/tvVolMax"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:text="@string/setting_vol_max"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <EditText
+            android:id="@+id/etVolMax"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg1_option_space"
+            android:background="@drawable/bg_input"
+            android:gravity="center_vertical"
+            android:hint="100"
+            android:inputType="number"
+            android:maxLength="3"
+            android:minHeight="0dp"
+            android:singleLine="true"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+    </LinearLayout>
+
+</LinearLayout>
