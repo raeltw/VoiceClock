@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="?android:attr/listPreferredItemPaddingStart">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_HourlyChime"
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+        <View
+            android:id="@+id/lineTitle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_line_height"
+            android:alpha="@dimen/pg1_line_alpha"
+            android:background="?android:attr/textColorPrimary" />
+
+
+        <!-- 包在一個框裡面 -->
+        <LinearLayout
+            android:id="@+id/divChime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/pg1_div_margin"
+            android:orientation="vertical"
+            android:padding="@dimen/pg1_div_padding"
+            android:tag="div">
+
+            <include
+                android:id="@+id/slot00"
+                layout="@layout/item_chime_slot" />
+
+            <include
+                android:id="@+id/slot15"
+                layout="@layout/item_chime_slot" />
+
+            <include
+                android:id="@+id/slot30"
+                layout="@layout/item_chime_slot" />
+
+            <include
+                android:id="@+id/slot45"
+                layout="@layout/item_chime_slot" />
+
+        </LinearLayout>
+
+
+        <!-- 項目間的間距 -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pg1_sub_space" />
+
+    </LinearLayout>
+</ScrollView>

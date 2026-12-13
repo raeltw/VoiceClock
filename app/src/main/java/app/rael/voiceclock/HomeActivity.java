@@ -1,8 +1,10 @@
 package app.rael.voiceclock;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -51,10 +53,19 @@ public class HomeActivity extends AppCompatActivity {
             return insets;
         });
 
-        Button btnSettings = findViewById(R.id.btnSettings);
-        btnSettings.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, SettingsActivity.class);
-            startActivity(intent);
-        });
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+
+        findViewById(R.id.btnHourlyChime).setOnClickListener(v ->
+                startActivity(new Intent(this, HourlyChimeActivity.class)));
+
+        // 261213
+        // 控制checkbox的讀取與自動存檔
+        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        PrefHelper.bindCheckBox(findViewById(R.id.tvTitle), prefs, "app_enabled", true);
+        PrefHelper.bindCheckBox(findViewById(R.id.cbHourlyChime), findViewById(R.id.areaHourlyChime), prefs, "chime_enabled", false);
+
+
+
     }
 }

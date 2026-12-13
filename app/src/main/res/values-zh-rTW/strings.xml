@@ -4,6 +4,7 @@
     <string name="app_name">語音時鐘</string>
     <string name="app_name_debug">語音時鐘 Debug</string>
     <string name="btn_settings">設定</string>
+    <string name="btn_HourlyChime">整點報時</string>
 
     <string name="setting_language">語系:</string>
 
@@ -27,5 +28,11 @@
     <string name="setting_vol_max">最大:</string>
 
     <string name="setting_tts">語音:</string>
+
+    <!-- 261214 整點報時 -->
+    <string name="chime_audio_hint">請選擇音檔</string>
+    <string name="chime_tts_prefix_hint">現在時間</string>
+    <string name="chime_tts_hour_label">(時)</string>
+    <string name="chime_tts_suffix_hint">點整</string>
 
 </resources>

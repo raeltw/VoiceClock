@@ -1,8 +1,10 @@
+<!-- -->
 <resources>
 
     <string name="app_name">VoiceClock</string>
     <string name="app_name_debug">VoiceClock Debug</string>
     <string name="btn_settings">settings</string>
+    <string name="btn_HourlyChime">Hourly Chime</string>
 
     <string name="setting_language">Language:</string>
 
@@ -26,6 +28,12 @@
     <string name="setting_vol_max">Max:</string>
 
     <string name="setting_tts">Voice:</string>
+
+    <!-- 261214 整點報時 -->
+    <string name="chime_audio_hint">Tap to select audio</string>
+    <string name="chime_tts_prefix_hint">It\'s</string>
+    <string name="chime_tts_hour_label">(H)</string>
+    <string name="chime_tts_suffix_hint">o\'clock</string>
 
 </resources>
 

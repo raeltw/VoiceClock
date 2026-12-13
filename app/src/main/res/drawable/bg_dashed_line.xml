@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="line">
+    <stroke
+        android:color="?attr/colorOnSurface"
+        android:width="1.0dp"
+        android:dashWidth="1.0dp"
+        android:dashGap="4.0dp" />
+</shape>
+<!--
+        android:color="?android:attr/textColorPrimary"
+
+Surface (表面色): 指頁面的底色 淺色模式是白/淺灰 深色模式是黑/深灰
+OnSurface (畫在表面上的顏色): 意思就是"適合疊在那個底色上 讓人看得清楚的文字/線條的顏色" (所以淺色模式會自動變深灰黑 深色模式會自動變淺灰白)
+跟我們平常寫的?android:attr/textColorPrimary相比 顏色看起來幾乎一模一樣
+唯一的差別是?attr/colorOnSurface是"單純的一個顏色" 而textColorPrimary是一包狀態清單 所以<shape>這種簡單小圖紙才讀得懂它
+
+        android:width 線的粗細(上下高度) 也就是每顆點有多粗
+        android:dashWidth 每一顆點(或線段)的左右寬度
+        android:dashGap 點與點之間的空白間隔有多寬
+
+        android:height 沒有這個選項!!
+
+-->

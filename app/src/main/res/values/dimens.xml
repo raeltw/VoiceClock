@@ -14,7 +14,7 @@
     <dimen name="home_btn_round">8dp</dimen>
 
     <!-- 分隔線粗細 -->
-    <dimen name="home_line_height">1px</dimen>
+    <dimen name="home_line_height">1dp</dimen>
     <!-- 分隔線可見度 (小數點要用這種 item 格式) -->
     <item name="home_line_alpha" format="float" type="dimen">0.7</item>
 
@@ -37,8 +37,12 @@
     <dimen name="pg1_option_space">8dp</dimen>
 
     <!-- 分隔線粗細 -->
-    <dimen name="pg1_line_height">1px</dimen>
+    <dimen name="pg1_line_height">1dp</dimen>
     <!-- 分隔線可見度 (小數點要用這種 item 格式) -->
     <item name="pg1_line_alpha" format="float" type="dimen">0.7</item>
+
+    <!-- MacroDroid array分隔線的可見度 -->
+    <item name="pg1_array_alpha" format="float" type="dimen">0.5</item>
+
 
 </resources>
