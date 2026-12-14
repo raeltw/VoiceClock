@@ -1,9 +1,9 @@
 <!-- -->
 <resources>
 
-    <string name="app_name">VoiceClock</string>
-    <string name="app_name_debug">VoiceClock Debug</string>
-    <string name="btn_settings">settings</string>
+    <string name="app_name">SoundTimer</string>
+    <string name="app_name_debug">SoundTimer Debug</string>
+    <string name="btn_settings">Settings</string>
     <string name="btn_HourlyChime">Hourly Chime</string>
 
     <string name="setting_language">Language:</string>
@@ -13,7 +13,7 @@
     <string name="setting_Theme_b">Dark</string>
     <string name="setting_Theme_w">Light</string>
 
-    <string name="status_ready">VoiceClock Ready</string>
+    <string name="status_ready">SoundTimer Ready</string>
     <string name="btn_speak">Test Voice</string>
 
     <!-- 261213 設定 音效 -->

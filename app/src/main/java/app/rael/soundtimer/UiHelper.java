@@ -1,4 +1,4 @@
-package app.rael.voiceclock;
+package app.rael.soundtimer;
 
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import androidx.core.graphics.ColorUtils;
 
 import com.google.android.material.color.MaterialColors;
+
 
 public class UiHelper {
 

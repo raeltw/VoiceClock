@@ -1,4 +1,4 @@
-package app.rael.voiceclock;
+package app.rael.soundtimer;
 
 import android.os.Bundle;
 
@@ -13,6 +13,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import java.util.Calendar;
 import java.util.Locale;
+
 
 public class MainActivity extends AppCompatActivity {
     private TextToSpeech tts;

@@ -35,20 +35,20 @@
             android:id="@+id/blockAudio"
             layout="@layout/item_audio_settings" />
 
-        <!-- 項目間的間距 -->
+        <!-- div間的間距 -->
         <Space
             android:layout_width="match_parent"
-            android:layout_height="@dimen/pg1_sub_space" />
+            android:layout_height="@dimen/pg1_div_space" />
 
         <!-- 第二個 div：語音 -->
         <include
             android:id="@+id/blockTts"
             layout="@layout/item_audio_settings" />
 
-        <!-- 項目間的間距 -->
+        <!-- div間的間距 -->
         <Space
             android:layout_width="match_parent"
-            android:layout_height="@dimen/pg1_sub_space" />
+            android:layout_height="@dimen/pg1_div_space" />
 
         <!-- 第N個 div：語系 -->
         <LinearLayout
@@ -71,30 +71,30 @@
                 android:id="@+id/rgLanguage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:layout_marginStart="@dimen/pg1_unit_indent"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbLangEn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:layout_marginStart="@dimen/pg1_unit_space"
                     android:text="English" />
 
                 <RadioButton
                     android:id="@+id/rbLangZh"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:layout_marginStart="@dimen/pg1_unit_space"
                     android:text="正體中文" />
             </RadioGroup>
 
         </LinearLayout>
 
-        <!-- 項目間的間距 -->
+        <!-- div的間距 -->
         <Space
             android:layout_width="match_parent"
-            android:layout_height="@dimen/pg1_sub_space" />
+            android:layout_height="@dimen/pg1_div_space" />
 
         <!-- 第N個 div：色系 -->
         <LinearLayout
@@ -118,37 +118,37 @@
                 android:id="@+id/rgTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/pg1_option_indent"
+                android:layout_marginStart="@dimen/pg1_unit_indent"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbThemeS"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:layout_marginStart="@dimen/pg1_unit_space"
                     android:text="@string/setting_Theme_s" />
 
                 <RadioButton
                     android:id="@+id/rbThemeW"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:layout_marginStart="@dimen/pg1_unit_space"
                     android:text="@string/setting_Theme_w" />
 
                 <RadioButton
                     android:id="@+id/rbThemeB"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/pg1_option_space"
+                    android:layout_marginStart="@dimen/pg1_unit_space"
                     android:text="@string/setting_Theme_b" />
             </RadioGroup>
 
         </LinearLayout>
 
-        <!-- 項目間的間距 -->
+        <!-- div間的間距 -->
         <Space
             android:layout_width="match_parent"
-            android:layout_height="@dimen/pg1_sub_space" />
+            android:layout_height="@dimen/pg1_div_space" />
 
     </LinearLayout>
 </ScrollView>

@@ -4,14 +4,16 @@
     <!-- 首頁 -->
     <!-- 按鍵間距 -->
     <dimen name="home_btn_space">8dp</dimen>
-    <!-- 按鍵內縮 -->
-    <!-- dimen name="home_btn_lmargin">8dp</dimen -->
     <!-- 按鍵寬度 有效畫面的80% -->
     <integer name="home_btn_width">80</integer>
     <!-- 背景色 -->
     <item name="home_btn_alpha" format="float" type="dimen">0.6</item>
     <!-- 圓角 -->
     <dimen name="home_btn_round">8dp</dimen>
+    <!-- 元件間的內縮 -->
+    <dimen name="home_unit_indent">4dp</dimen>
+    <!-- 元件間的間距 -->
+    <dimen name="home_unit_space">8dp</dimen>
 
     <!-- 分隔線粗細 -->
     <dimen name="home_line_height">1dp</dimen>
@@ -28,13 +30,11 @@
     <!-- div圓角 -->
     <dimen name="pg1_div_round">8dp</dimen>
     <!-- 間距 (div之間的間距) -->
-    <dimen name="pg1_div_space">8dp</dimen>
-    <!-- 內文的 (項目間的間距) -->
-    <dimen name="pg1_sub_space">4dp</dimen>
-    <!-- 內文的 (選項的內縮) -->
-    <dimen name="pg1_option_indent">4dp</dimen>
-    <!-- 內文的 (選項前加空白) -->
-    <dimen name="pg1_option_space">8dp</dimen>
+    <dimen name="pg1_div_space">4dp</dimen>
+    <!-- 內文的 (元件的內縮) -->
+    <dimen name="pg1_unit_indent">4dp</dimen>
+    <!-- 內文的 (元件前加空白) -->
+    <dimen name="pg1_unit_space">8dp</dimen>
 
     <!-- 分隔線粗細 -->
     <dimen name="pg1_line_height">1dp</dimen>

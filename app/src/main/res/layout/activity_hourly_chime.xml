@@ -11,12 +11,19 @@
         android:orientation="vertical"
         android:padding="?android:attr/listPreferredItemPaddingStart">
 
-        <TextView
-            android:id="@+id/tvTitle"
+        <CheckBox
+            android:id="@+id/cbHourlyChime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minHeight="36dp"
             android:text="@string/btn_HourlyChime"
             android:textAppearance="?attr/textAppearanceTitleLarge" />
+<!--
+            這行不要寫 就會靠很近
+            android:paddingStart="@dimen/pg1_unit_indent"
+            pg1多加這行是改成checkbox會變高 所以縮回來
+            android:minHeight="36dp"
+-->
 
         <View
             android:id="@+id/lineTitle"
@@ -55,10 +62,10 @@
         </LinearLayout>
 
 
-        <!-- 項目間的間距 -->
+        <!-- div間的間距 -->
         <Space
             android:layout_width="match_parent"
-            android:layout_height="@dimen/pg1_sub_space" />
+            android:layout_height="@dimen/pg1_div_space" />
 
     </LinearLayout>
 </ScrollView>

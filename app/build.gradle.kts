@@ -4,11 +4,11 @@ plugins {
 
 // 261208 製作apk時 加上APP的名稱
 base {
-    archivesName.set("VoiceClock")
+    archivesName.set("SoundTimer")
 }
 
 android {
-    namespace = "app.rael.voiceclock"
+    namespace = "app.rael.soundtimer"
 
     compileSdk {
         version = release(37)
@@ -22,7 +22,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.rael.voiceclock"
+        applicationId = "app.rael.soundtimer"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

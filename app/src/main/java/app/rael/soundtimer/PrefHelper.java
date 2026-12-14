@@ -1,4 +1,4 @@
-package app.rael.voiceclock;
+package app.rael.soundtimer;
 
 import android.content.SharedPreferences;
 import android.view.View;

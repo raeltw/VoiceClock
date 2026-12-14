@@ -1,4 +1,4 @@
-package app.rael.voiceclock;
+package app.rael.soundtimer;
 
 import org.junit.Test;
 

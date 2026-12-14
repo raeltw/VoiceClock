@@ -1,4 +1,4 @@
-package app.rael.voiceclock;
+package app.rael.soundtimer;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -26,6 +26,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
 import android.view.View;
+
 
 public class SettingsActivity extends AppCompatActivity {
 

@@ -1,10 +1,8 @@
-package app.rael.voiceclock;
+package app.rael.soundtimer;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,7 +16,6 @@ import java.util.Locale;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-
 
 public class HomeActivity extends AppCompatActivity {
 

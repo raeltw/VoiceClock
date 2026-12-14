@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">語音時鐘</string>
-    <string name="app_name_debug">語音時鐘 Debug</string>
+    <string name="app_name">有聲計時器</string>
+    <string name="app_name_debug">有聲計時器 Debug</string>
     <string name="btn_settings">設定</string>
     <string name="btn_HourlyChime">整點報時</string>
 
@@ -13,7 +13,7 @@
     <string name="setting_Theme_b">強制深色</string>
     <string name="setting_Theme_w">強制淺色</string>
 
-    <string name="status_ready">VoiceClock 準備就緒</string>
+    <string name="status_ready">有聲計時器 準備就緒</string>
     <string name="btn_speak">測試語音報時</string>
 
     <!-- 261213 設定 音效 -->
