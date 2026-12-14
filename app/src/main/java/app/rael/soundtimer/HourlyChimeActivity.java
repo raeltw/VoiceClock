@@ -28,6 +28,14 @@ import android.util.TypedValue;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+
+import android.graphics.Typeface;
+import android.graphics.Color;
+import androidx.core.graphics.ColorUtils;
+import com.google.android.material.color.MaterialColors;
+
 
 public class HourlyChimeActivity extends AppCompatActivity {
 
@@ -167,7 +175,7 @@ public class HourlyChimeActivity extends AppCompatActivity {
     }
 
 
-    // 掃描設定頁選好的資料夾並跳出選單
+    // 掃描設定頁選好的資料夾並跳出選單（短按選取、長按交給系統播放器試聽）
     private void showAudioFilePicker(SharedPreferences prefs, String key, TextView tvTarget) {
         String dirUriStr = prefs.getString("audio_dir_uri", "");
         if (dirUriStr.isEmpty()) {
@@ -175,14 +183,15 @@ public class HourlyChimeActivity extends AppCompatActivity {
             return;
         }
 
-        List<String> files = new ArrayList<>();
+        Uri treeUri = Uri.parse(dirUriStr);
+        List<String[]> entries = new ArrayList<>();
         try {
-            Uri treeUri = Uri.parse(dirUriStr);
             Uri childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
                     treeUri, DocumentsContract.getTreeDocumentId(treeUri));
             String[] projection = {
                     DocumentsContract.Document.COLUMN_DISPLAY_NAME,
-                    DocumentsContract.Document.COLUMN_MIME_TYPE
+                    DocumentsContract.Document.COLUMN_MIME_TYPE,
+                    DocumentsContract.Document.COLUMN_DOCUMENT_ID
             };
 
             try (Cursor cursor = getContentResolver().query(childrenUri, projection, null, null, null)) {
@@ -190,9 +199,10 @@ public class HourlyChimeActivity extends AppCompatActivity {
                     while (cursor.moveToNext()) {
                         String name = cursor.getString(0);
                         String mime = cursor.getString(1);
+                        String docId = cursor.getString(2);
                         if (name != null && !name.startsWith(".")
                                 && !DocumentsContract.Document.MIME_TYPE_DIR.equals(mime)) {
-                            files.add(name);
+                            entries.add(new String[]{name, docId, mime});
                         }
                     }
                 }
@@ -202,19 +212,33 @@ public class HourlyChimeActivity extends AppCompatActivity {
             return;
         }
 
-        Collections.sort(files, String.CASE_INSENSITIVE_ORDER);
+        entries.sort((a, b) -> a[0].compareToIgnoreCase(b[0]));
 
         String currentFile = prefs.getString(key, "");
         boolean hasSelected = !currentFile.isEmpty();
-        if (files.isEmpty() && !hasSelected) {
+        if (entries.isEmpty() && !hasSelected) {
             Toast.makeText(this, getString(R.string.chime_audio_hint), Toast.LENGTH_SHORT).show();
             return;
         }
 
+        List<String> files = new ArrayList<>();
+        List<String[]> fileEntries = new ArrayList<>();
         // 第一行永遠只顯示其中一種（字體大小抓系統值出來用）
         if (hasSelected) {
-            files.add(0, getString(R.string.chime_audio_clear, currentFile));
+            files.add(getString(R.string.chime_audio_clear, currentFile));
+            fileEntries.add(null);
         }
+
+        // 定點到已選取的音檔
+        int selectedIndex = -1;
+        for (String[] entry : entries) {
+            if (hasSelected && entry[0].equals(currentFile)) {
+                selectedIndex = files.size();
+            }
+            files.add(entry[0]);
+            fileEntries.add(entry);
+        }
+        final int highlightPos = selectedIndex;
 
         TypedValue titleStyle = new TypedValue();
         getTheme().resolveAttribute(com.google.android.material.R.attr.textAppearanceTitleLarge, titleStyle, true);
@@ -225,9 +249,19 @@ public class HourlyChimeActivity extends AppCompatActivity {
             @Override
             public View getView(int position, View convertView, ViewGroup parent) {
                 TextView tv = (TextView) super.getView(position, convertView, parent);
-                tv.setTextAppearance((hasSelected && position == 0)
-                        ? titleStyle.resourceId
-                        : itemStyle.resourceId);
+                if (hasSelected && position == 0) {
+                    tv.setTextAppearance(titleStyle.resourceId);
+                    tv.setBackgroundColor(Color.TRANSPARENT);
+                } else {
+                    tv.setTextAppearance(itemStyle.resourceId);
+                    if (position == highlightPos) {
+                        tv.setTypeface(tv.getTypeface(), Typeface.BOLD);
+                        int accent = MaterialColors.getColor(tv, androidx.appcompat.R.attr.colorPrimary);
+                        tv.setBackgroundColor(ColorUtils.setAlphaComponent(accent, 45));
+                    } else {
+                        tv.setBackgroundColor(Color.TRANSPARENT);
+                    }
+                }
                 return tv;
             }
         };
@@ -245,9 +279,29 @@ public class HourlyChimeActivity extends AppCompatActivity {
                 prefs.edit().putString(key, picked).apply();
                 tvTarget.setText(picked);
             }
-        }).show();
+        });
 
+        AlertDialog dialog = builder.create();
+        dialog.show();
+        if (highlightPos > 0) {
+            dialog.getListView().setSelection(highlightPos);
+        }
+        dialog.getListView().setOnItemLongClickListener((parent, view, position, id) -> {
+            String[] entry = fileEntries.get(position);
+            if (entry == null) return true;
 
-
+            Uri fileUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, entry[1]);
+            String mime = (entry[2] != null && !entry[2].isEmpty()) ? entry[2] : "audio/*";
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(fileUri, mime);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            try {
+                startActivity(intent);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, R.string.chime_audio_hint, Toast.LENGTH_SHORT).show();
+            }
+            return true;
+        });
     }
+
 }

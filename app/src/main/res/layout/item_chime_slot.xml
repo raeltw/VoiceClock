@@ -54,21 +54,29 @@
                     android:singleLine="true"
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
 
-                <TextView
-                    android:id="@+id/tvAudioFile"
+                <HorizontalScrollView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/pg1_unit_space"
                     android:layout_weight="1"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:ellipsize="middle"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:hint="@string/chime_audio_hint"
-                    android:maxLines="1"
-                    android:minHeight="36dp"
-                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+                    android:background="@drawable/bg_input"
+                    android:fillViewport="true"
+                    android:scrollbars="none">
+
+                    <TextView
+                        android:id="@+id/tvAudioFile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:hint="@string/chime_audio_hint"
+
+                        android:singleLine="true"
+                        android:textAppearance="?attr/textAppearanceBodyMedium" />
+                </HorizontalScrollView>
+
             </LinearLayout>
 
             <!-- 第 2 行：語音（僅 00 顯示，15/30/45 隱藏） -->
