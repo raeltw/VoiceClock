@@ -34,6 +34,7 @@
     <string name="chime_tts_prefix_hint">It\'s</string>
     <string name="chime_tts_hour_label">(H)</string>
     <string name="chime_tts_suffix_hint">o\'clock</string>
+    <string name="chime_audio_clear">Clear selected %1$s</string>
 
 </resources>
 

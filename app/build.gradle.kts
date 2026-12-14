@@ -1,3 +1,7 @@
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -27,6 +31,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        val buildTime = SimpleDateFormat("HHmmss", Locale.getDefault()).format(Date())
+        buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

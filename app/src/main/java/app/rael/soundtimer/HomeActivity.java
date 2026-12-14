@@ -17,12 +17,15 @@ import java.util.Locale;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import android.widget.CheckBox;
+
+
 public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // 261208 確認user選的配色
-        int savedTheme = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE)
+        int savedTheme = getSharedPreferences("soundtimer_prefs", MODE_PRIVATE)
                 .getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         AppCompatDelegate.setDefaultNightMode(savedTheme);
 
@@ -30,19 +33,12 @@ public class HomeActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_home);
 
-        // 261208 debug模式 顯示編譯時間
+        // 261214 debug模式 顯示編譯時間
         if (BuildConfig.DEBUG) {
-            try {
-                long updateTime = getPackageManager()
-                        .getPackageInfo(getPackageName(), 0).lastUpdateTime;
-                String timeStr = new SimpleDateFormat("HHmmss", Locale.getDefault())
-                        .format(new Date(updateTime));
-
-                TextView tvTitle = findViewById(R.id.tvTitle);
-                tvTitle.setText(getString(R.string.app_name) + " (" + timeStr + ")");
-            } catch (Exception ignored) {
-            }
+            TextView tvTitle = findViewById(R.id.tvTitle);
+            tvTitle.setText(getString(R.string.app_name) + " " + BuildConfig.BUILD_TIME);
         }
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -61,8 +57,15 @@ public class HomeActivity extends AppCompatActivity {
         SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
         PrefHelper.bindCheckBox(findViewById(R.id.tvTitle), prefs, "app_enabled", true);
         PrefHelper.bindCheckBox(findViewById(R.id.cbHourlyChime), findViewById(R.id.areaHourlyChime), prefs, "chime_enabled", false);
-
-
-
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        ((CheckBox) findViewById(R.id.tvTitle)).setChecked(prefs.getBoolean("app_enabled", true));
+        ((CheckBox) findViewById(R.id.cbHourlyChime)).setChecked(prefs.getBoolean("chime_enabled", false));
+    }
+
+
 }

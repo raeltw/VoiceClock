@@ -34,5 +34,6 @@
     <string name="chime_tts_prefix_hint">現在時間</string>
     <string name="chime_tts_hour_label">(時)</string>
     <string name="chime_tts_suffix_hint">點整</string>
+    <string name="chime_audio_clear">清空已選取的 %1$s</string>
 
 </resources>
