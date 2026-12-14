@@ -49,7 +49,7 @@ public class SettingsActivity extends AppCompatActivity {
                 }
 
                 String dirName = getReadableFolderName(uri);
-                getSharedPreferences("voiceclock_prefs", MODE_PRIVATE).edit()
+                getSharedPreferences("soundtimer_prefs", MODE_PRIVATE).edit()
                         .putString("audio_dir_uri", uri.toString())
                         .putString("audio_dir_name", dirName)
                         .apply();
@@ -59,7 +59,7 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // 261208 確認user選的配色
-        int savedTheme = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE)
+        int savedTheme = getSharedPreferences("soundtimer_prefs", MODE_PRIVATE)
                 .getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         AppCompatDelegate.setDefaultNightMode(savedTheme);
 
@@ -97,7 +97,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         // 261208 切換色系
         RadioGroup rgTheme = findViewById(R.id.rgTheme);
-        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences("soundtimer_prefs", MODE_PRIVATE);
 
         if (savedTheme == AppCompatDelegate.MODE_NIGHT_YES) {
             rgTheme.check(R.id.rbThemeB);
@@ -131,7 +131,7 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences("soundtimer_prefs", MODE_PRIVATE);
         // 這裡是在呼叫他 並傳參數進去
         validateAndSaveSound(prefs, etVolScale, etVolMin, etVolMax, "vol_");
         validateAndSaveSound(prefs, etTtsVolScale, etTtsVolMin, etTtsVolMax, "tts_vol_");

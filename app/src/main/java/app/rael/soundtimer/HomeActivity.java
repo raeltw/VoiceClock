@@ -54,7 +54,7 @@ public class HomeActivity extends AppCompatActivity {
 
         // 261213
         // 控制checkbox的讀取與自動存檔
-        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences("soundtimer_prefs", MODE_PRIVATE);
         PrefHelper.bindCheckBox(findViewById(R.id.tvTitle), prefs, "app_enabled", true);
         PrefHelper.bindCheckBox(findViewById(R.id.cbHourlyChime), findViewById(R.id.areaHourlyChime), prefs, "chime_enabled", false);
     }
@@ -62,7 +62,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences("soundtimer_prefs", MODE_PRIVATE);
         ((CheckBox) findViewById(R.id.tvTitle)).setChecked(prefs.getBoolean("app_enabled", true));
         ((CheckBox) findViewById(R.id.cbHourlyChime)).setChecked(prefs.getBoolean("chime_enabled", false));
     }

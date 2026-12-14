@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:minHeight="36dp"
+    android:orientation="horizontal">
+
+    <EditText
+        android:id="@+id/etAudioVol"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:hint="60"
+        android:inputType="number"
+        android:maxLength="3"
+        android:minHeight="0dp"
+        android:singleLine="true"
+        android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+    <HorizontalScrollView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/pg1_unit_space"
+        android:layout_weight="1"
+        android:background="@drawable/bg_input"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <TextView
+            android:id="@+id/tvAudioFile"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:hint="@string/chime_audio_hint"
+            android:singleLine="true"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+    </HorizontalScrollView>
+</LinearLayout>

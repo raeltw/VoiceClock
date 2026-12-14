@@ -54,7 +54,7 @@ public class HourlyChimeActivity extends AppCompatActivity {
 
         UiHelper.applyDivBackgrounds(findViewById(R.id.main));
 
-        SharedPreferences prefs = getSharedPreferences("voiceclock_prefs", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences("soundtimer_prefs", MODE_PRIVATE);
 
         // 1. 頂部總開關（與首頁共用同一個 Key: chime_enabled）
         PrefHelper.bindCheckBox(findViewById(R.id.cbHourlyChime), prefs, "chime_enabled", false);
@@ -84,17 +84,8 @@ public class HourlyChimeActivity extends AppCompatActivity {
         cbEnable.setText(slot);
         PrefHelper.bindCheckBox(cbEnable, prefs, prefix + "enabled", false);
 
-        // 音檔音量（0 ~ 100，預設 60）
-        EditText etAudioVol = root.findViewById(R.id.etAudioVol);
-        bindVolumeField(etAudioVol, prefs, prefix + "audio_vol", 60);
-
-        // 音檔挑選
-        TextView tvAudioFile = root.findViewById(R.id.tvAudioFile);
-        String savedFile = prefs.getString(prefix + "audio_file", "");
-        if (!savedFile.isEmpty()) {
-            tvAudioFile.setText(savedFile);
-        }
-        tvAudioFile.setOnClickListener(v -> showAudioFilePicker(prefs, prefix + "audio_file", tvAudioFile));
+        // 音檔列（呼叫 PrefHelper 共用函式）
+        PrefHelper.bindAudioRow(this, root, prefs, prefix + "audio_vol", prefix + "audio_file", 60, validateTasks);
 
         // 語音列：只有 "00" 顯示，其餘隱藏
         View rowTts = root.findViewById(R.id.rowTts);
